@@ -27,5 +27,124 @@
     <footer></footer>
 
 </body>
+<header>
+    <nav>
+        <div class="logo">Gerenciamento De Software</div>
+
+        <ul>
+            <li><a href="#hero">Início</a></li>
+            <li><a href="#about">Sobre</a></li>
+            <li><a href="#features">Funcionalidades</a></li>
+            <li><a href="#team">Equipe</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="hero">
+    <h1>GitLab Flow na <span>Prática</span></h1>
+    <p>Trabalho colaborativo com estratégia de branching no GitHub</p>
+    <a href="#features" class="btn">Explorar o Projeto</a>
+</section>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --bg: #05070d;
+        --text: #fff;
+        --primary: #ffa500;
+        --border: rgba(255, 255, 255, 0.07);
+        --text-secondary: #cfcfcf;
+    }
+
+    body {
+        font-family: Arial;
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    /* HERO */
+    #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 120px 5%;
+    }
+
+    #hero h1 {
+        font-size: 4rem;
+    }
+
+    #hero span {
+        color: var(--primary);
+    }
+
+    /* BOTÃO */
+    .btn {
+        background: var(--primary);
+        padding: 15px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        color: #000;
+    }
+
+    /* CARDS */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        padding: 30px;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+    }
+
+    /* TEAM */
+    .team-grid {
+        display: grid;
+        gap: 20px;
+    }
+
+    /* RESPONSIVO */
+    @media(max-width:768px) {
+        #hero h1 {
+            font-size: 2.5rem;
+        }
+    }
+</style>
+<section id="team">
+    <h2>Equipe Responsável</h2>
+
+    <div class="team-grid">
+        <div>
+            <h3>David, Lucas e Rubens</h3>
+            <p>Documentação e Estrutura</p>
+        </div>
+
+        <div>
+            <h3>Caio e Rildo</h3>
+            <p>Estilos e Conteúdo</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contato</h2>
+    <p>Projeto acadêmico IFPE Palmares</p>
+    <a href="mailto:contato@ifpe.edu.br" class="btn">Enviar Email</a>
+</section>
+
+<footer>
+    <p>&copy; 2026 - Projeto GitLab Flow</p>
+</footer>
+
+<a href="#hero" class="top-btn">↑</a>
 
 </html>
