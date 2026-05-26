@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciamento_Adriano | GitLab Flow</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #05070d;
+            --card: #11151d;
+            --text: #ffffff;
+            --text-secondary: #cfcfcf;
+            --primary: #ffa500;
+            --border: rgba(255, 255, 255, 0.07);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* FUNDO GRID */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+            background-size: 60px 60px;
+
+            z-index: -1;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+
+            backdrop-filter: blur(12px);
+
+            background: rgba(5, 7, 13, 0.7);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            width: 100%;
+            max-width: 1300px;
+
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 22px 5%;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+        }
+
+        ul a {
+            color: var(--text);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        ul a:hover {
+            color: var(--primary);
+        }
+
+        /* HERO */
+        #hero {
+            min-height: 100vh;
+
+            max-width: 1300px;
+            margin: auto;
+
+            padding: 120px 5%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #hero h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+
+            text-shadow: 0 0 20px rgba(255, 165, 0, 0.3);
+        }
+
+        #hero h1 span {
+            color: var(--primary);
+        }
+
+        #hero p {
+            max-width: 600px;
+            font-size: 1.15rem;
+
+            color: var(--text-secondary);
+
+            margin-bottom: 35px;
+        }
+
+        /* BOTÃO */
+        .btn {
+            background: var(--primary);
+            color: #000;
+
+            padding: 16px 38px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+            font-weight: 700;
+
+            width: fit-content;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* SECTIONS */
+        section {
+            width: 100%;
+            max-width: 1300px;
+
+            margin: auto;
+
+            padding: 100px 5%;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* CARDS */
+        .cards {
+            margin-top: 50px;
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #11151d, #0d1017);
+
+            border: 1px solid var(--border);
+
+            border-radius: 24px;
+
+            padding: 40px 30px;
+
+            transition: 0.3s;
+
+            animation: fadeUp 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+
+            box-shadow: 0 0 25px rgba(255, 165, 0, 0.15);
+
+            border-color: rgba(255, 165, 0, 0.4);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* TEAM */
+        .team-grid {
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+
+            margin-top: 50px;
+        }
+
+        .member {
+            background: linear-gradient(145deg, #11151d, #0d1017);
+
+            border: 1px solid var(--border);
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            text-align: center;
+
+            transition: 0.3s;
+
+            animation: fadeUp 0.8s ease;
+        }
+
+        .member:hover {
+            transform: translateY(-8px);
+
+            box-shadow: 0 0 25px rgba(255, 165, 0, 0.15);
+
+            border-color: rgba(255, 165, 0, 0.4);
+        }
+
+        .member h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 80px;
+
+            padding: 50px 20px;
+
+            text-align: center;
+
+            border-top: 1px solid var(--border);
+
+            background: #080b12;
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            margin: 8px 0;
+        }
+
+        /* BOTÃO TOPO */
+        .top-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+
+            width: 50px;
+            height: 50px;
+
+            background: var(--primary);
+            color: #000;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            font-size: 1.4rem;
+            font-weight: bold;
+
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.4);
+
+            transition: 0.3s;
+        }
+
+        .top-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ANIMAÇÃO */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVO */
+        @media(max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            #hero {
+                text-align: center;
+                align-items: center;
+            }
+
+            #hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media(max-width: 500px) {
+
+            #hero h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                Gerenciamento De Software
+            </div>
+
+            <ul>
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#features">Funcionalidades</a></li>
+                <li><a href="#team">Equipe</a></li>
+                <li><a href="#tech">Tecnologias</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- HERO -->
+        <section id="hero">
+
+            <h1>
+                GitLab Flow na <span>Prática</span>
+            </h1>
+
+            <p>
+                Trabalho colaborativo com estratégia de branching no GitHub
+            </p>
+
+            <a href="#features" class="btn">
+                Explorar o Projeto
+            </a>
+
+        </section>
+
+        <!-- SOBRE -->
+        <section id="about">
+
+            <h2>Sobre o Projeto</h2>
+
+            <p>
+                Este repositório foi desenvolvido para a disciplina de
+                <strong>Gerenciamento e Configuração de Software</strong>
+                do IFPE Palmares - ADS-3.
+            </p>
+
+            <br>
+
+            <p>
+                O objetivo é aplicar na prática o
+                <strong>GitLab Flow</strong>
+                em um ambiente colaborativo.
+            </p>
+
+        </section>
+
+        <!-- FUNCIONALIDADES -->
+        <section id="features">
+
+            <h2>Funcionalidades</h2>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>🌿 GitLab Flow</h3>
+
+                    <p>
+                        <strong>Branches de features + Pull Requests</strong>
+                    </p>
+
+                    <p>
+                        Fluxo de trabalho leve e simplificado usando Git.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>👥 Colaboração</h3>
+
+                    <p>
+                        Trabalho em equipe usando GitHub.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>📱 Branches Usadas</h3>
+
+                    <p><strong>BRANCH 01:</strong> feature/estrutura-principal</p>
+
+                    <p><strong>BRANCH 02:</strong> feature/header-hero</p>
+
+                    <p><strong>BRANCH 03:</strong> feature/estilos-e-secoes</p>
+
+                    <p><strong>BRANCH 04:</strong> feature/footer-equipe</p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🔄 Versionamento</h3>
+
+                    <p>
+                        Boas práticas de commits e integração contínua.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EQUIPE -->
+        <section id="team">
+
+            <h2>Equipe Responsável</h2>
+
+            <div class="team-grid">
+
+                <div class="member">
+
+                    <h3>David, Lucas e Rubens</h3>
+
+                    <p>
+                        Documentação e Estrutura Principal
+                    </p>
+
+                </div>
+
+                <div class="member">
+
+                    <h3>Caio e Rildo</h3>
+
+                    <p>
+                        Estilos e Conteúdo
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TECNOLOGIAS -->
+        <section id="tech">
+
+            <h2>Tecnologias Utilizadas</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>HTML5</h3>
+                    <p>Estrutura semântica moderna para páginas web.</p>
+                </div>
+
+                <div class="card">
+                    <h3>CSS3</h3>
+                    <p>Estilização responsiva com Flexbox e Grid Layout.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Git & GitHub</h3>
+                    <p>Controle de versão e colaboração em equipe.</p>
+                </div>
+
+                <div class="card">
+                    <h3>GitLab Flow</h3>
+                    <p>Organização de branches e integração contínua.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ESTATÍSTICAS -->
+        <section id="stats">
+
+            <h2>Estatísticas do Projeto</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>4+</h3>
+                    <p>Branches Criadas</p>
+                </div>
+
+                <div class="card">
+                    <h3>10+</h3>
+                    <p>Commits Realizados</p>
+                </div>
+
+                <div class="card">
+                    <h3>5</h3>
+                    <p>Integrantes na Equipe</p>
+                </div>
+
+                <div class="card">
+                    <h3>100%</h3>
+                    <p>Projeto Colaborativo</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contact">
+
+            <h2>Contato</h2>
+
+            <p>
+                Projeto desenvolvido para fins acadêmicos no IFPE Palmares.
+            </p>
+
+            <br>
+
+            <a href="mailto:contato@ifpe.edu.br" class="btn">
+                Entrar em Contato
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            &copy; 2026 - Gerenciamento_Adriano | IFPE Palmares - ADS-3
+        </p>
+
+        <p>
+            Praticando GitLab Flow com HTML e CSS
+        </p>
+
+    </footer>
+
+    <!-- BOTÃO TOPO -->
+    <a href="#hero" class="top-btn">↑</a>
+
+</body>
+
+</html>
